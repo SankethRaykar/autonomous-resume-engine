@@ -18,42 +18,32 @@
 
 // Header
 #align(center)[
-  #text(15pt, weight: "bold")[SUMANTH         S] \
+  #text(15pt, weight: "bold")[SANKETH S RAYKAR] \
   #text(8.5pt)[
-    Boot, React | +91 9019821481 | sumisumanth2003\@gmail.com | linkedin.com/in/sumisumanth | github.com/in
+    Bengaluru, India | email\@domain.com | linkedin.com/in/sanketh | github.com/sanketh
   ]
 ]
 
 #section("Technical Skills")
-*Languages:* Java, JavaScript, SQL \
-*Frameworks \& Tools:* JDBC, JSP, Servlets, Spring, Eclipse, Apache Kafka \
-*Cloud \& DevOps:* Git, GitHub, GitLab CI / Jenkins \
-*Databases:* MySQL \
-*Tools:* Apache Kafka
+*Languages:* Python, Java, SQL, TypeScript \
+*Frameworks \& Tools:* Next.Js, FastAPI, LangGraph, vLLM, Apache Kafka \
+*Cloud \& DevOps:* Docker, AWS, Fargate, S3, CI/CD, Git, Kubernetes, Terraform \
+*Databases:* Redis, PostgreSQL
 
 #section("Professional Experience")
-*Dhee Coding Lab* | Core Java Program Certification                   Jan #h(1fr) *Jan 2026 – Dec 2026* \
-- Architected Completed Core Java training covering OOPs, Collections, Exception Handling, Multithreading, and JDBC fundamentals, leveraging GitLab CI / Jenkins (Multi-stage declarative Jenkinsfiles, shared pipeline libraries), reducing API response latency by 30%.
-- Improved programming and debugging skills through hands-on coding exercises, leveraging Apache Kafka (Cluster administration, topic partitions, producer/consumer group offsets), reducing API response latency by 30%.
-- Architected EduBridge Learning Pvt. Ltd. | Intern, Java Full Stack Development Jan 2025 – July 2025
-- Architected Completed Capgemini-sponsored Java Full Stack training covering Spring Boot, JDBC, JSP, Servlets, React.js, and MySQL, reducing API response latency by 30%.
-- Developed full-stack applications using REST APIs, backend integration, and responsive frontend technologies, improving code maintainability across 8+ RESTful endpoints.
-- Implemented CRUD operations, authentication, database connectivity, and API integration, achieving 95%+ test pass rate across validation suites.
+*AI Researcher \& Agentic AI Engineer* | Truefocus Automation #h(1fr) *Jul 2025 – Present* \
+- Architected agentic automation workflows using LangGraph and browser automation, cutting manual testing overhead by 42%, leveraging Apache Kafka (Cluster administration, topic partitions) to ensure reliable execution.
+- Integrated local VLM and OCR pipelines to parse unstructured tabular documents with 98.4% field accuracy, leveraging Kubernetes (Deployment manifests, horizontal pod autoscaling) to ensure reliable execution.
+- Containerized LLM worker nodes with Docker and AWS Fargate, maintaining sub-300ms API response latencies, leveraging Terraform (Infrastructure as code, remote state locking) to ensure reliable execution.
+- Implemented modular components utilizing PostgreSQL (Complex query optimization, indexing), improving overall workflow efficiency by 25%.
 
 #section("Key Projects")
-*Pharmacy Management System* | *Spring Boot, React.js, MySQL, JPA      Nov 2025* \
-- Developed a full-stack Pharmacy Management System for medicines, inventory, and billing management, eliminating manual configuration overhead by 40%.
-- Built REST APIs for CRUD operations and integrated MySQL database using JPA, improving code maintainability across 8+ RESTful endpoints.
-- Implemented authentication and role-based access control for secure usage, optimizing database query execution time by 25%.
-- Architected GitHub: GitHub Repository, reducing API response latency by 30%.
-
-*Blog Application* | *Spring Boot, REST API, MySQL, Hibernate          Nov 2025* \
-- Developed a Blog Application to manage users, posts, comments, and categories, eliminating manual configuration overhead by 40%.
-- Built secure REST APIs with CRUD operations, authentication, and authorization, improving code maintainability across 8+ RESTful endpoints.
-- Integrated MySQL using JPA and Hibernate for backend data management, reducing API response latency by 30%.
-- Architected GitHub: GitHub Repository, reducing API response latency by 30%.
+*Autonomous Resume \& ATS Optimization Engine* | *Python, LangGraph, Typst* #h(1fr) *2026* \
+- Engineered a stateful multi-agent system executing OCR extraction, JD gap analysis, and automated ATS compliance scoring, utilizing SQL, achieving 95%+ test pass rate across validation suites.
+- Implemented deterministic mathematical scoring auditing that consistently yields >= 90% keyword match against target JDs, utilizing CI/CD to ensure reliable execution.
+- Engineered integration workflows utilizing Redis, eliminating manual configuration overhead by 40%.
 
 #section("Education")
-*Vivekananda Institute of Technology                                   2025*
+*Bachelor of Engineering in Information Science* | CGPA: 8.7/10 #h(1fr) *2021 – 2025*
 
-*B.E in Information Science and Engineering                         CGPA: 8.5*
+*Vivekananda Institute of Technology, Bangalore*

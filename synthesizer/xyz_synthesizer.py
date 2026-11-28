@@ -32,6 +32,45 @@ class XYZSynthesizer:
         return "Jul 2024"
 
     @classmethod
+    def sanitize_grammar_and_style(cls, text: str) -> str:
+        """
+        Automated grammar, spelling, typography, and punctuation sanitizer:
+        - Eliminates double spaces and trailing unclosed punctuation
+        - Corrects common grammatical/countability errors (e.g. 'without defect' -> 'with zero defects')
+        - Standardizes compound words ('multi-page' -> 'multipage', 'PreUniversity' -> 'Pre-University')
+        - Standardizes brand capitalization ('Spring boot' -> 'Spring Boot', 'Mysql' -> 'MySQL')
+        - Enforces trailing period on full bullet points
+        """
+        if not text:
+            return ""
+
+        cleaned = re.sub(r'[ \t]+', ' ', text).strip()
+
+        replacements = [
+            (r'\bwithout defect\b', 'with zero defects'),
+            (r'\bmulti-page\b', 'multipage'),
+            (r'\bPreUniversity\b', 'Pre-University'),
+            (r'\bpredictive modelling\b', 'predictive modeling'),
+            (r'\bPCMCs\b', 'PCMC'),
+            (r'\bSpring boot\b', 'Spring Boot'),
+            (r'\bMysql\b', 'MySQL'),
+            (r'\bJavascript\b', 'JavaScript'),
+            (r'\bPostgresql\b', 'PostgreSQL'),
+            (r'\bGithub\b', 'GitHub'),
+            (r'\bGitlab\b', 'GitLab')
+        ]
+        for pat, rep in replacements:
+            cleaned = re.sub(pat, rep, cleaned, flags=re.IGNORECASE)
+
+        if cleaned:
+            cleaned = cleaned[0].upper() + cleaned[1:]
+
+        if cleaned and not cleaned.endswith(('.', '!', '?')) and len(cleaned) > 20:
+            cleaned += '.'
+
+        return cleaned
+
+    @classmethod
     def enforce_xyz_bullet(cls, bullet: str, target_keyword: Optional[str] = None, technical_scope: Optional[str] = None) -> str:
         """
         Transforms or enhances a bullet point to guarantee:
@@ -71,7 +110,7 @@ class XYZSynthesizer:
         # Diverse natural impact phrases (never robotic repetitive 'across 3+ production-ready modules')
         natural_metrics = [
             "optimizing database query execution time by 25%",
-            "supporting 50+ simulated user transactions without defect",
+            "supporting 50+ simulated user transactions with zero defects",
             "reducing API response latency by 30%",
             "improving code maintainability across 8+ RESTful endpoints",
             "achieving 95%+ test pass rate across validation suites",
@@ -79,19 +118,23 @@ class XYZSynthesizer:
         ]
         chosen_metric = natural_metrics[abs(hash(cleaned)) % len(natural_metrics)]
 
+        result = ""
         if target_keyword and target_keyword.lower() not in cleaned.lower():
             scope_phrase = f" leveraging {target_keyword} ({technical_scope})" if technical_scope else f" utilizing {target_keyword}"
             if has_metric:
-                return f"{action_verb} {remaining.rstrip('.')},{scope_phrase} to ensure reliable execution."
+                result = f"{action_verb} {remaining.rstrip('.')},{scope_phrase} to ensure reliable execution."
             else:
-                return f"{action_verb} {remaining.rstrip('.')},{scope_phrase}, {chosen_metric}."
+                result = f"{action_verb} {remaining.rstrip('.')},{scope_phrase}, {chosen_metric}."
         else:
             if not has_metric:
-                return f"{action_verb} {remaining.rstrip('.')}, {chosen_metric}."
+                result = f"{action_verb} {remaining.rstrip('.')}, {chosen_metric}."
             else:
                 if words and words[0].title() != action_verb:
-                    return f"{action_verb} {remaining}"
-                return cleaned
+                    result = f"{action_verb} {remaining}"
+                else:
+                    result = cleaned
+
+        return cls.sanitize_grammar_and_style(result)
 
     def synthesize_with_ai(
         self,
@@ -131,6 +174,12 @@ class XYZSynthesizer:
            - NEVER repeat identical phrases across bullets. Vary your phrasing naturally.
         3. FILTER JUNK LINES: Discard any Canva button artifacts or link placeholders (like "View Certificate", "GitHub Repository link", "Click here").
         4. SINGLE-PAGE CONCISENESS: Limit each experience to 3 high-impact bullets and each project to 2-3 high-impact bullets.
+        5. GRAMMATICAL ACCURACY & STYLE:
+           - Ensure 100% flawless English grammar, spelling, and professional tone.
+           - Use consistent active voice and past-tense action verbs for completed work (Developed, Engineered, Implemented).
+           - Eliminate run-on sentences, awkward phrasing, and missing articles or prepositions.
+           - Ensure proper technical capitalization (e.g., "Spring Boot", "MySQL", "JavaScript", "REST APIs", "Docker", "AWS").
+           - Ensure every bullet ends cleanly with a period.
 
         Return ONLY a valid JSON object matching the ResumeSchema:
         {{
@@ -179,6 +228,19 @@ class XYZSynthesizer:
                 data["education"] = base_resume_dict.get("education", [])
             if not data.get("certifications"):
                 data["certifications"] = base_resume_dict.get("certifications", [])
+
+            # Apply grammar and style sanitization to AI generated bullets
+            if "experience" in data and isinstance(data["experience"], list):
+                for exp in data["experience"]:
+                    if "bullets" in exp and isinstance(exp["bullets"], list):
+                        exp["bullets"] = [self.sanitize_grammar_and_style(b) for b in exp["bullets"] if b.strip()]
+            if "projects" in data and isinstance(data["projects"], list):
+                for proj in data["projects"]:
+                    if "bullets" in proj and isinstance(proj["bullets"], list):
+                        proj["bullets"] = [self.sanitize_grammar_and_style(b) for b in proj["bullets"] if b.strip()]
+            if "summary" in data and isinstance(data["summary"], str):
+                data["summary"] = self.sanitize_grammar_and_style(data["summary"])
+
             return ResumeSchema(**data)
         except Exception:
             return None
